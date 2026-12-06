@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triple Paws: Find the Cat</title>
+<meta name="description" content="Find the 3 matching cats, fast! Free on iPhone and Android.">
+<meta property="og:title" content="Triple Paws: Find the Cat"><meta property="og:description" content="Can you find the 3 matching cats? Free on iPhone and Android.">
+<style>body{margin:0;background:#FFE3EC;color:#3A1F47;font:18px/1.6 system-ui,sans-serif;text-align:center}main{padding:48px 20px;max-width:520px;margin:auto}
+a.btn{display:block;margin:14px auto;padding:14px 18px;max-width:320px;border-radius:14px;background:#3A1F47;color:#fff;text-decoration:none;font-weight:700}
+small a{color:#C2185B}</style></head>
+<body><main><h1>Triple Paws 🐾</h1><p>Find the <strong>3 matching cats</strong> before time runs out!</p>
+<a class="btn" id="ios" href="https://apps.apple.com/app/id6833104579">Download on the App Store</a>
+<a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.antelopapp.triplepaws">Get it on Google Play</a>
+<p><small><a href="index.html">AntelopApp</a> &middot; <a href="privacy.html">Privacy Policy</a></small></p></main>
+<script>
+// One link for every post and share (T-046): sends phones to their store and tags Android installs with the source.
+// No cookies, no analytics, no third-party requests.
+(function () {
+  var q = new URLSearchParams(location.search);
+  function tag(name, fallback) {
+    var v = (q.get(name) || fallback).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    return v || fallback;
+  }
+  var referrer = 'utm_source=' + tag('src', 'web') + '&utm_medium=' + tag('m', 'social') + '&utm_campaign=' + tag('c', 'organic');
+  var play = 'https://play.google.com/store/apps/details?id=com.antelopapp.triplepaws&referrer=' + encodeURIComponent(referrer);
+  var appStore = 'https://apps.apple.com/app/id6833104579';
+  document.getElementById('android').href = play;
+  var ua = navigator.userAgent || '';
+  var iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  if (/iPhone|iPad|iPod/.test(ua) || iPadOS) location.replace(appStore);
+  else if (/Android/.test(ua)) location.replace(play);
+})();
+</script></body></html>
