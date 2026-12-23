@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Triple Paws: Find the Cat</title>
+<title>Triple Paws – free cat puzzle game</title>
 <meta name="description" content="Find the 3 matching cats, fast! Free on iPhone and Android.">
-<meta property="og:title" content="Triple Paws: Find the Cat"><meta property="og:description" content="Can you find the 3 matching cats? Free on iPhone and Android.">
+<meta property="og:title" content="Triple Paws – free cat puzzle game"><meta property="og:description" content="Can you find the 3 matching cats? Free on iPhone and Android.">
 <style>body{margin:0;background:#FFE3EC;color:#3A1F47;font:18px/1.6 system-ui,sans-serif;text-align:center}main{padding:48px 20px;max-width:520px;margin:auto}
 a.btn{display:block;margin:14px auto;padding:14px 18px;max-width:320px;border-radius:14px;background:#3A1F47;color:#fff;text-decoration:none;font-weight:700}
 small a{color:#C2185B}</style></head>
 <body><main><h1>Triple Paws 🐾</h1><p>Find the <strong>3 matching cats</strong> before time runs out!</p>
 <a class="btn" id="ios" href="https://apps.apple.com/app/id6833104579">Download on the App Store</a>
 <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.antelopapp.triplepaws">Get it on Google Play</a>
+<p><small>Or search <strong>Triple Paws</strong> in your app store.</small></p>
 <p><small><a href="index.html">AntelopApp</a> &middot; <a href="privacy.html">Privacy Policy</a></small></p></main>
 <script>
 // One link for every post and share (T-046): sends phones to their store and tags Android installs with the source.
@@ -24,7 +25,15 @@ small a{color:#C2185B}</style></head>
   document.getElementById('android').href = play;
   var ua = navigator.userAgent || '';
   var iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  // Android in-app browsers (Instagram, Facebook, TikTok, other WebViews) show the Play *web* page for an https link,
+  // where installing is harder; an intent link opens the Play Store app and falls back to the web page.
+  var inApp = /Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|; wv\)/.test(ua);
+  var playApp = 'intent://details?id=com.antelopapp.triplepaws&referrer=' + encodeURIComponent(referrer) +
+    '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
   if (/iPhone|iPad|iPod/.test(ua) || iPadOS) location.replace(appStore);
-  else if (/Android/.test(ua)) location.replace(play);
+  else if (/Android/.test(ua)) {
+    // The button keeps the https link, so a WebView that ignores intents still has a working way out.
+    location.replace(inApp ? playApp : play);
+  }
 })();
 </script></body></html>
